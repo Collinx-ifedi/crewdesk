@@ -8,7 +8,7 @@
     PHONE: '',
     ADDRESS: '',
     WHATSAPP: '',      // digits only, e.g. 234XXXXXXXXXX
-    FORM_ENDPOINT: 'https://formsubmit.co/ajax/contact@crewdeskltd.com', // emails enquiries
+    FORM_ENDPOINT: 'https://formsubmit.co/ajax/12848dc3431267749177dfa129378280', // delivers to contact@
   };
 
   /* EDIT: real projects only. images: ['images/a.jpg', 'images/b.jpg'] */
@@ -318,17 +318,19 @@
       e.preventDefault();
       const bad = Object.keys(rules).filter((k) => !check(k));
       if (bad.length) { form.elements[bad[0]].focus(); return; }
+      if (form.elements._honey.value) return; // spam trap
       const status = $('#form-status');
       const fallback = `Please email ${CONFIG.EMAIL} directly.`;
       if (location.protocol === 'file:') {
-        status.textContent = `The form only sends from a hosted website, not from a file on your device. ${fallback}`;
+        status.textContent = `The form only sends from a hosted website. ${fallback}`;
         return;
       }
       const data = Object.fromEntries(new FormData(form));
+      delete data._honey;
       data._subject = `Website enquiry: ${data.service}`;
       const button = $('[type="submit"]', form);
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const timer = setTimeout(() => ctrl.abort(), 30000);
       button.disabled = true;
       status.textContent = 'Sending…';
       try {

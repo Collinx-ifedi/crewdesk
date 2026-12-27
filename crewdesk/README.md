@@ -16,8 +16,8 @@ Responsive navigation, sticky header, smooth scroll, scroll reveals, project fil
 project detail with gallery, accordion, validated enquiry form.
 
 ## Contact form
-Sends to contact@crewdeskltd.com through FormSubmit (third party). Host the site, submit once,
-then click the activation link FormSubmit emails to that inbox.
+Sends to contact@crewdeskltd.com through FormSubmit (third party), using the random string
+in FORM_ENDPOINT. The site must be hosted. FormSubmit has had outages; test after deploying.
 
 ## Before launch
 - Confirm rights to every photo, and that each project is Crewdesk's work
