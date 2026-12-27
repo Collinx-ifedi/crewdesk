@@ -4,17 +4,85 @@
 
   /* EDIT: company details. Empty values keep the placeholders. */
   const CONFIG = {
-    EMAIL: 'contact@crewdeskltd.com',
+    EMAIL: 'contacts@crewdeskltd.com',
     PHONE: '',
     ADDRESS: '',
     WHATSAPP: '',      // digits only, e.g. 234XXXXXXXXXX
-    FORM_ENDPOINT: '', // POST URL; empty = opens the visitor's email app
+    FORM_ENDPOINT: 'https://formsubmit.co/contacts@crewdeskltd.com', // emails enquiries
   };
 
   /* EDIT: real projects only. images: ['images/a.jpg', 'images/b.jpg'] */
   const PROJECTS = [
-    { name: '[Completed project name]', category: 'Building construction', status: 'Completed', location: '[Location]', description: '[Scope of work and outcome]', images: [] },
-    { name: '[Ongoing project name]', category: 'Civil engineering', status: 'Ongoing', location: '[Location]', description: '[Scope of work and current stage]', images: [] },
+    {
+      "name": "Illuminated 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Woji, Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex with a white and dark-grey facade, a sloping roofline, recessed exterior lighting, a carport and a paved compound.",
+      "images": [
+        "images/project1.jpg"
+      ]
+    },
+    {
+      "name": "Contemporary 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex with layered flat rooflines, a full-height dark glazed bay with timber-tone slats, a glass-railed balcony and a fenced frontage.",
+      "images": [
+        "images/project2.jpg"
+      ]
+    },
+    {
+      "name": "Grey minimalist 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex with clean grey elevations, tall black-framed windows, a glass balcony and a two-tone zigzag paved forecourt.",
+      "images": [
+        "images/project3.jpg"
+      ]
+    },
+    {
+      "name": "White 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex with a columned entrance, fluted vertical details, a covered balcony and a tiled compound.",
+      "images": [
+        "images/project4.jpg"
+      ]
+    },
+    {
+      "name": "Columned 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex in cream and grey, with slender columns, vertical fins, private balconies and an interlocking paved forecourt.",
+      "images": [
+        "images/project5.jpg"
+      ]
+    },
+    {
+      "name": "Timber-accent 4-bedroom duplex",
+      "category": "Residential construction",
+      "status": "Completed",
+      "location": "Port Harcourt, Rivers State",
+      "description": "A 4-bedroom duplex with a crisp white facade, a timber-look feature panel, narrow vertical windows and a wide private driveway.",
+      "images": [
+        "images/project6.jpg"
+      ]
+    },
+    {
+      "name": "4-bedroom duplex terrace",
+      "category": "Residential construction",
+      "status": "Ongoing",
+      "location": "Port Harcourt, Rivers State",
+      "description": "4-bedroom duplexes with angled white balconies, glass railings, textured grey columns and covered parking, with final works in progress.",
+      "images": [
+        "images/project7.jpg"
+      ]
+    }
   ];
 
   const Log = { warn: (...a) => console.warn(...a) };
@@ -246,32 +314,13 @@
       return ok;
     };
     Object.keys(rules).forEach((k) => on(form.elements[k], 'blur', () => check(k)));
-    on(form, 'submit', async (e) => {
-      e.preventDefault();
+    form.action = CONFIG.FORM_ENDPOINT;
+    /* A normal (not fetch) submit, so FormSubmit can show its spam check. */
+    on(form, 'submit', (e) => {
       const bad = Object.keys(rules).filter((k) => !check(k));
-      if (bad.length) { form.elements[bad[0]].focus(); return; }
-      if (form.elements.website.value) return; // spam trap
-      const data = Object.fromEntries(new FormData(form));
-      delete data.website;
-      const status = $('#form-status');
-      if (!CONFIG.FORM_ENDPOINT) {
-        const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
-        location.href = `mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent('Project enquiry: ' + data.service)}&body=${encodeURIComponent(body)}`;
-        status.textContent = `Your email app should open. Press send there to reach us, or write to ${CONFIG.EMAIL}.`;
-        return;
-      }
-      const button = $('[type="submit"]', form);
-      button.disabled = true; status.textContent = 'Sending…';
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      try {
-        const res = await fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
-        if (!res.ok) throw new Error(res.status);
-        form.reset(); status.textContent = 'Enquiry sent.'; Notify.success('Enquiry sent.');
-      } catch {
-        status.textContent = `Your enquiry was not sent. Try again or email ${CONFIG.EMAIL}.`;
-        Notify.error('Enquiry not sent.');
-      } finally { clearTimeout(timer); button.disabled = false; }
+      if (bad.length) { e.preventDefault(); form.elements[bad[0]].focus(); return; }
+      form.elements._subject.value = `Website enquiry: ${form.elements.service.value}`;
+      $('#form-status').textContent = 'Sending…';
     });
   };
 

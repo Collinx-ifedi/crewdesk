@@ -15,14 +15,11 @@ Cart, products, checkout, orders, customer accounts, customisation, old API clie
 Responsive navigation, sticky header, smooth scroll, scroll reveals, project filters,
 project detail with gallery, accordion, validated enquiry form.
 
-## Backend still needed
-A form endpoint (CONFIG.FORM_ENDPOINT) accepting JSON POST, with server-side validation and spam limits.
-Without it, the form opens the visitor's email app.
+## Contact form
+Sends to contacts@crewdeskltd.com through FormSubmit (third party). Host the site, submit once,
+then click the activation link FormSubmit emails to that inbox.
 
-## Needed before launch
-- Confirm contact@crewdeskltd.com
-- Phone, WhatsApp, street address (CONFIG; also appears on contact.html)
-- images/hero.jpg, service and project photos
-- Real projects (PROJECTS in client.js), team, history, certifications
-- Confirm which services, mission, vision, values and safety statements are true
-- Testimonials: none supplied, so no section yet
+## Before launch
+- Confirm rights to every photo, and that each project is Crewdesk's work
+- Phone, WhatsApp, street address, team names
+- Confirm services, about, mission, values and safety wording
