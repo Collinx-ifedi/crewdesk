@@ -6,12 +6,13 @@
 <title>Contact | Crewdesk</title>
 <meta name="description" content="Send Crewdesk a project or general enquiry.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600&display=swap">
+<link rel="icon" href="images/favicon.png">
 <link rel="stylesheet" href="client.css">
 <script>document.documentElement.className='js'</script>
 <script src="client.js" defer></script>
 </head>
 <body>
-<header class="site-header"><div class="container"><a class="logo" href="index.html">Crewdesk</a><nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About us</a><a href="process.html">Our process</a><a href="contact.html" aria-current="page">Contact</a></nav><button class="btn mob-toggle" type="button">Menu</button></div></header>
+<header class="site-header"><div class="container"><a class="logo" href="index.html"><img src="images/logo.png" width="900" height="218" alt="Crewdesk"></a><nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About us</a><a href="process.html">Our process</a><a href="contact.html" aria-current="page">Contact</a></nav><button class="btn mob-toggle" type="button">Menu</button></div></header>
 <div id="mobile-nav-bg"></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><button class="btn" type="button" data-drawer-close="mobile-nav">Close</button><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About us</a><a href="process.html">Our process</a><a href="contact.html" aria-current="page">Contact</a></nav>
 <main>
@@ -19,7 +20,7 @@
 <section class="section "><div class="container"><h2 class="reveal">Send an enquiry</h2><form id="enquiry" novalidate><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-error"><span class="error" id="name-error" aria-live="polite"></span><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error"><span class="error" id="email-error" aria-live="polite"></span><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="120" required aria-describedby="phone-error"><span class="error" id="phone-error" aria-live="polite"></span><label for="service">Service</label><select id="service" name="service"><option>General enquiry</option><option>Building construction</option><option>Civil engineering</option><option>Structural engineering and construction</option><option>Commercial construction</option><option>Residential construction</option><option>Renovation and refurbishment</option><option>Project management</option><option>General contracting</option></select><label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-error"></textarea><span class="error" id="message-error" aria-live="polite"></span><div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">Send enquiry</button><p id="form-status" role="status"></p></form></div></section>
 <section class="section white"><div class="container"><h2 class="reveal">Company details</h2><p><a href="mailto:contact@crewdeskltd.com">contact@crewdeskltd.com</a></p><p>Phone: <span data-cfg="PHONE">[Phone number]</span></p><p>Office: <span data-cfg="ADDRESS">[Street address], Port Harcourt, Rivers State</span></p><a class="btn" id="whatsapp" hidden rel="noopener" target="_blank">Chat on WhatsApp</a></div></section>
 </main>
-<footer class="footer"><div class="container"><h2>Crewdesk</h2><p>Construction and engineering.<br>Port Harcourt, Rivers State, Nigeria.</p><p><a href="mailto:contact@crewdeskltd.com">contact@crewdeskltd.com</a></p></div></footer>
+<footer class="footer"><div class="container"><p class="footer-logo"><img src="images/logo.png" width="900" height="218" alt="Crewdesk"></p><p>Construction and engineering.<br>Port Harcourt, Rivers State, Nigeria.</p><p><a href="mailto:contact@crewdeskltd.com">contact@crewdeskltd.com</a></p></div></footer>
 <div class="modal-bg" id="project-modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="project-title"><button class="chip" type="button" data-modal-close>Close</button><div id="project-body"></div></div></div>
 </body>
 </html>
