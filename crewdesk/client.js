@@ -4,11 +4,11 @@
 
   /* EDIT: company details. Empty values keep the placeholders. */
   const CONFIG = {
-    EMAIL: 'contacts@crewdeskltd.com',
+    EMAIL: 'contact@crewdeskltd.com',
     PHONE: '',
     ADDRESS: '',
     WHATSAPP: '',      // digits only, e.g. 234XXXXXXXXXX
-    FORM_ENDPOINT: 'https://formsubmit.co/contacts@crewdeskltd.com', // emails enquiries
+    FORM_ENDPOINT: 'https://formsubmit.co/ajax/contact@crewdeskltd.com', // emails enquiries
   };
 
   /* EDIT: real projects only. images: ['images/a.jpg', 'images/b.jpg'] */
@@ -314,13 +314,43 @@
       return ok;
     };
     Object.keys(rules).forEach((k) => on(form.elements[k], 'blur', () => check(k)));
-    form.action = CONFIG.FORM_ENDPOINT;
-    /* A normal (not fetch) submit, so FormSubmit can show its spam check. */
-    on(form, 'submit', (e) => {
+    on(form, 'submit', async (e) => {
+      e.preventDefault();
       const bad = Object.keys(rules).filter((k) => !check(k));
-      if (bad.length) { e.preventDefault(); form.elements[bad[0]].focus(); return; }
-      form.elements._subject.value = `Website enquiry: ${form.elements.service.value}`;
-      $('#form-status').textContent = 'Sending…';
+      if (bad.length) { form.elements[bad[0]].focus(); return; }
+      const status = $('#form-status');
+      const fallback = `Please email ${CONFIG.EMAIL} directly.`;
+      if (location.protocol === 'file:') {
+        status.textContent = `The form only sends from a hosted website, not from a file on your device. ${fallback}`;
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      data._subject = `Website enquiry: ${data.service}`;
+      const button = $('[type="submit"]', form);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(CONFIG.FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: ctrl.signal,
+        });
+        const out = await res.json();
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'The form service rejected the message.');
+        form.reset();
+        status.textContent = 'Thank you. Your message has been sent.';
+        Notify.success('Message sent.');
+      } catch (err) {
+        const reason = err.name === 'AbortError' ? 'The request timed out.' : err.message;
+        status.textContent = `Your message was not sent. ${reason} ${fallback}`;
+        Notify.error('Message not sent.');
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+      }
     });
   };
 
