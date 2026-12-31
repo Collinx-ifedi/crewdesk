@@ -21,5 +21,5 @@ in FORM_ENDPOINT. The site must be hosted. FormSubmit has had outages; test afte
 
 ## Before launch
 - Confirm rights to every photo, and that each project is Crewdesk's work
-- Phone, WhatsApp, street address, team names
+- WhatsApp number, if wanted
 - Confirm services, about, mission, values and safety wording
